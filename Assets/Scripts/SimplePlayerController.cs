@@ -1,0 +1,102 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using TMPro;
+using UnityEngine.SceneManagement;
+
+
+public class SimplePlayerController : MonoBehaviour
+{
+    //These are the player's Variables, the raw info that defines them
+    
+    //The Rigidbody2D is a component that gives the player physics, and is what we use to move
+    public Rigidbody2D RB;
+    public int Score = 0;
+    public TMP_Text ScoreText;
+    //This will control how fast the player moves
+    public float Speed = 5;
+    //This will control the players jump
+    public float JumpStrength = 10;
+    //Checks if player is on ground
+    public bool isGrounded = false;
+    //Start automatically gets triggered once when the objects turns on/the game starts
+    void Start()
+    {
+        UpdateScore();
+    }
+
+    public void CollectCoin()
+    {
+        Score++;
+        UpdateScore();
+    }
+
+    public void UpdateScore()
+    {
+        if (ScoreText != null)
+        {
+            ScoreText.text = "Score: " + Score;
+        }
+    }
+
+    //Update is a lot like Start, but it automatically gets triggered once per frame
+    //Most of an object's code will be called from Update--it controls things that happen in real time
+    void Update()
+    {
+        //The code below controls the character's movement
+        Vector2 vel = RB.linearVelocity;
+        vel.x = 0;
+        
+        //Then we use if statement to figure out what that variable should look like
+        
+        //If I hold the right arrow key, the player should move right. . .
+        if (Keyboard.current.rightArrowKey.isPressed)
+        {
+            vel.x = Speed;
+        }
+        //If I hold the left arrow, the player should move left. . .
+        if (Keyboard.current.leftArrowKey.isPressed)
+        {
+            vel.x = -Speed;
+        }
+        // Jump
+        if (Keyboard.current.spaceKey.wasPressedThisFrame
+            && isGrounded)
+        {
+            vel.y = JumpStrength;
+            isGrounded = false;
+        }
+
+        RB.linearVelocity = vel;
+    }
+    //Check if player lands on the ground
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        if (other.gameObject.CompareTag("Ground"))
+        {
+            isGrounded = true;
+        }
+    }
+    // Check if player leaves ground
+    private void OnCollisionExit2D(Collision2D other)
+    {
+        if (other.gameObject.CompareTag("Ground"))
+        {
+            isGrounded = false;
+        }
+    }
+    // Check if the player touches a hazard
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("Hazard"))
+        {
+            Die();
+        }
+    }
+    // Restart the current level
+    public void Die()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+}

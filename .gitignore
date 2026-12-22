@@ -1,0 +1,21 @@
+# Unity generated folders
+[Ll]ibrary/
+[Ll]ibrary_Backup/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Bb]uild/
+[Bb]uilds/
+[Uu]ser[Ss]ettings/
+
+# Rider and Visual Studio generated files
+.idea/
+.vs/
+*.csproj
+*.sln
+*.slnx
+*.user
+
+# System files
+.DS_Store
+Thumbs.db
