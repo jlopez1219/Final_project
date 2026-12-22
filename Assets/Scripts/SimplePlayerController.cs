@@ -9,7 +9,8 @@ using UnityEngine.SceneManagement;
 public class SimplePlayerController : MonoBehaviour
 {
     //These are the player's Variables, the raw info that defines them
-    
+    public Animator Anim;
+    public SpriteRenderer SR;
     //The Rigidbody2D is a component that gives the player physics, and is what we use to move
     public Rigidbody2D RB;
     public int Score = 0;
@@ -69,6 +70,19 @@ public class SimplePlayerController : MonoBehaviour
         }
 
         RB.linearVelocity = vel;
+        // Control walking animation
+        Anim.SetBool("isWalking", vel.x != 0);
+
+// Change the direction the cat faces
+        if (vel.x > 0)
+        {
+            SR.flipX = false;
+        }
+
+        if (vel.x < 0)
+        {
+            SR.flipX = true;
+        }
     }
     //Check if player lands on the ground
     private void OnCollisionEnter2D(Collision2D other)

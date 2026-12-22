@@ -2,7 +2,11 @@ fileFormatVersion: 2
 guid: 6aa3741966bd135458a3745b2bebc243
 NativeFormatImporter:
   externalObjects: {}
+<<<<<<< HEAD
   mainObjectFileID: 0
+=======
+  mainObjectFileID: 7400000
+>>>>>>> parent of 45f98ec (change)
   userData: 
   assetBundleName: 
   assetBundleVariant: 
