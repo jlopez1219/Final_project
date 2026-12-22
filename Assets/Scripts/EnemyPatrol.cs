@@ -3,39 +3,29 @@ using UnityEngine;
 public class EnemyPatrol : MonoBehaviour
 {
     public float Speed = 2;
-    public float PatrolDistance = 3;
-    public SpriteRenderer SR;
+    public float Distance = 3;
 
-    private float StartX;
-    private bool MovingRight = true;
+    private Vector3 startPosition;
+    private int direction = 1;
 
     void Start()
     {
-        StartX = transform.position.x;
+        startPosition = transform.position;
     }
 
     void Update()
     {
-        if (MovingRight)
-        {
-            transform.Translate(Vector3.right * Speed * Time.deltaTime);
+        transform.position += Vector3.right
+                              * direction * Speed * Time.deltaTime;
 
-            if (transform.position.x >= StartX + PatrolDistance)
-            {
-                MovingRight = false;
-            }
-        }
-        else
+        if (transform.position.x >= startPosition.x + Distance)
         {
-            transform.Translate(Vector3.left * Speed * Time.deltaTime);
-
-            if (transform.position.x <= StartX - PatrolDistance)
-            {
-                MovingRight = true;
-            }
+            direction = -1;
         }
 
-        // Flip the dog when it changes direction
-        SR.flipX = !MovingRight;
+        if (transform.position.x <= startPosition.x)
+        {
+            direction = 1;
+        }
     }
 }
