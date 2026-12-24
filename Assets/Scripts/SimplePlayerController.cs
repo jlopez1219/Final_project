@@ -61,19 +61,18 @@ public class SimplePlayerController : MonoBehaviour
         {
             vel.x = -Speed;
         }
+
+        RB.linearVelocity = vel;
         // Jump
         if (Keyboard.current.spaceKey.wasPressedThisFrame
             && isGrounded)
         {
-            vel.y = JumpStrength;
+            RB.AddForce(Vector2.up * JumpStrength,
+                ForceMode2D.Impulse);
+
             isGrounded = false;
         }
-
-        RB.linearVelocity = vel;
-        // Control walking animation
-        Anim.SetBool("isWalking", vel.x != 0);
-
-// Change the direction the cat faces
+    // Change the direction the cat faces
         if (vel.x > 0)
         {
             SR.flipX = false;
@@ -83,8 +82,10 @@ public class SimplePlayerController : MonoBehaviour
         {
             SR.flipX = true;
         }
+        // Control walking animation
+        Anim.SetBool("isWalking", vel.x != 0 || !isGrounded);
     }
-    //Check if player lands on the ground
+// Check if the player lands on the ground
     private void OnCollisionEnter2D(Collision2D other)
     {
         if (other.gameObject.CompareTag("Ground"))
@@ -92,7 +93,8 @@ public class SimplePlayerController : MonoBehaviour
             isGrounded = true;
         }
     }
-    // Check if player leaves ground
+
+// Check if the player leaves the ground
     private void OnCollisionExit2D(Collision2D other)
     {
         if (other.gameObject.CompareTag("Ground"))
