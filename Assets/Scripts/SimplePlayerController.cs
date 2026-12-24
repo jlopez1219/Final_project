@@ -14,6 +14,7 @@ public class SimplePlayerController : MonoBehaviour
     //The Rigidbody2D is a component that gives the player physics, and is what we use to move
     public Rigidbody2D RB;
     public int Score = 0;
+    public int TotalYarn = 13;
     public TMP_Text ScoreText;
     //This will control how fast the player moves
     public float Speed = 5;
@@ -37,7 +38,7 @@ public class SimplePlayerController : MonoBehaviour
     {
         if (ScoreText != null)
         {
-            ScoreText.text = "Score: " + Score;
+            ScoreText.text = "Yarn: " + Score + " / " + TotalYarn;
         }
     }
 
